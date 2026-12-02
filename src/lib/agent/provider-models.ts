@@ -49,9 +49,9 @@ function openRouterRates(pricing: unknown): AgentModelRates | undefined {
 }
 
 export const CLOUDFLARE_TOOL_MODELS: AgentModelOption[] = [
-	{ id: "@cf/moonshotai/kimi-k2.5", name: "Kimi K2.5" },
+	{ id: "@cf/google/gemma-4-26b-a4b-it", name: "Gemma 4 26B" },
 	{ id: "@cf/meta/llama-3.3-70b-instruct-fp8-fast", name: "Llama 3.3 70B" },
-	{ id: "@cf/qwen/qwen3-30b-a3b-fp8", name: "Qwen3 30B" },
+	{ id: "@cf/qwen/qwen3.8-27b", name: "Qwen 3.8 27B" },
 ];
 
 export async function listCloudflareAgentModels(
