@@ -802,6 +802,8 @@ export const webhooks = sqliteTable("webhooks", {
 	events: text("events").notNull(),
 	id: text("id").primaryKey(),
 	maxAttempts: integer("max_attempts").notNull().default(5),
+	/** Search-grammar filter; only matching messages produce deliveries. Null delivers every message. */
+	query: text("query"),
 	secret: text("secret").notNull(),
 	url: text("url").notNull(),
 	userId: text("user_id")

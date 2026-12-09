@@ -1322,6 +1322,7 @@
 	"webhooks.addDescription": "Mislukte bezorgingen worden automatisch opnieuw geprobeerd met exponentiële uitstel.",
 	"webhooks.endpointUrl": "Eindpunt-URL",
 	"webhooks.descriptionLabel": "Beschrijving",
+	"webhooks.filter": "Alleen e-mail die overeenkomt met",
 	"webhooks.optional": "Optioneel",
 	"webhooks.events": "Gebeurtenissen",
 	"webhooks.create": "Maken",

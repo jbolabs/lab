@@ -370,9 +370,12 @@ export async function processInboundMessage(
 				await dispatchWebhooks(env, mailbox.userId, "message.inbound", {
 					cc: parsed.ccAddr ?? undefined,
 					from: fromAddr,
+					mailboxId: mailbox.mailboxId,
 					messageId,
+					snippet,
 					spamScore: spamAnalysis?.score,
 					spamVerdict: spamAnalysis?.verdict,
+					status,
 					subject: parsed.subject,
 					threadId,
 					to: payload.to,

@@ -1322,6 +1322,7 @@
 	"webhooks.addDescription": "പരാജയപ്പെട്ട ഡെലിവറികൾ എക്സ്പോണൻഷ്യൽ ബാക്ക്ഓഫ് ഉപയോഗിച്ച് സ്വയമേവ വീണ്ടും ശ്രമിക്കുന്നു.",
 	"webhooks.endpointUrl": "എൻഡ്‌പോയിന്റ് URL",
 	"webhooks.descriptionLabel": "വിവരണം",
+	"webhooks.filter": "പൊരുത്തപ്പെടുന്ന മെയിൽ മാത്രം",
 	"webhooks.optional": "ഓപ്ഷണൽ",
 	"webhooks.events": "ഇവന്റുകൾ",
 	"webhooks.create": "സൃഷ്ടിക്കുക",

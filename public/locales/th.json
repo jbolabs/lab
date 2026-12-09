@@ -1322,6 +1322,7 @@
 	"webhooks.addDescription": "การส่งที่ไม่สำเร็จจะลองใหม่อัตโนมัติด้วยการหน่วงแบบทวีคูณ",
 	"webhooks.endpointUrl": "URL ปลายทาง",
 	"webhooks.descriptionLabel": "คำอธิบาย",
+	"webhooks.filter": "เฉพาะอีเมลที่ตรงกับ",
 	"webhooks.optional": "ไม่บังคับ",
 	"webhooks.events": "เหตุการณ์",
 	"webhooks.create": "สร้าง",

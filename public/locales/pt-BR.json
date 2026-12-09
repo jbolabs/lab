@@ -1331,6 +1331,7 @@
 	"webhooks.addDescription": "As entregas com falha são repetidas automaticamente com espera exponencial.",
 	"webhooks.endpointUrl": "URL do endpoint",
 	"webhooks.descriptionLabel": "Descrição",
+	"webhooks.filter": "Somente e-mails que correspondem a",
 	"webhooks.optional": "Opcional",
 	"webhooks.events": "Eventos",
 	"webhooks.create": "Criar",

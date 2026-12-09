@@ -1320,6 +1320,7 @@
 	"webhooks.addDescription": "ব্যর্থ ডেলিভারি এক্সপোনেনশিয়াল ব্যাকঅফসহ স্বয়ংক্রিয়ভাবে পুনরায় চেষ্টা করা হয়।",
 	"webhooks.endpointUrl": "এন্ডপয়েন্ট URL",
 	"webhooks.descriptionLabel": "বিবরণ",
+	"webhooks.filter": "শুধু মিলে যাওয়া মেইল",
 	"webhooks.optional": "ঐচ্ছিক",
 	"webhooks.events": "ইভেন্ট",
 	"webhooks.create": "তৈরি করুন",

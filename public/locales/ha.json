@@ -1322,6 +1322,7 @@
 	"webhooks.addDescription": "Isarwar da ta gaza ana sake gwada ta kai-tsaye da jinkiri mai ninkawa.",
 	"webhooks.endpointUrl": "URL na wurin ƙarshe",
 	"webhooks.descriptionLabel": "Bayani",
+	"webhooks.filter": "Saƙonnin da suka dace kawai",
 	"webhooks.optional": "Na zaɓi",
 	"webhooks.events": "Abubuwa",
 	"webhooks.create": "Ƙirƙira",

@@ -1313,6 +1313,7 @@
 	"webhooks.addDescription": "Pengiriman yang gagal dicoba ulang otomatis dengan backoff eksponensial.",
 	"webhooks.endpointUrl": "URL endpoint",
 	"webhooks.descriptionLabel": "Deskripsi",
+	"webhooks.filter": "Hanya email yang cocok dengan",
 	"webhooks.optional": "Opsional",
 	"webhooks.events": "Peristiwa",
 	"webhooks.create": "Buat",

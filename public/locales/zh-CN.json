@@ -1313,6 +1313,7 @@
 	"webhooks.addDescription": "失败的投递会以指数退避方式自动重试。",
 	"webhooks.endpointUrl": "端点 URL",
 	"webhooks.descriptionLabel": "描述",
+	"webhooks.filter": "仅匹配的邮件",
 	"webhooks.optional": "可选",
 	"webhooks.events": "事件",
 	"webhooks.create": "创建",

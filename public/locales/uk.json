@@ -1340,6 +1340,7 @@
 	"webhooks.addDescription": "Невдалі доставки автоматично повторюються з експоненційною затримкою.",
 	"webhooks.endpointUrl": "URL кінцевої точки",
 	"webhooks.descriptionLabel": "Опис",
+	"webhooks.filter": "Лише листи, що відповідають",
 	"webhooks.optional": "Необов’язково",
 	"webhooks.events": "Події",
 	"webhooks.create": "Створити",

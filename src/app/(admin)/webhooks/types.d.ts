@@ -18,6 +18,7 @@ export interface Webhook {
 	events: WebhookEvent[];
 	enabled: boolean;
 	maxAttempts: number;
+	query: string | null;
 	createdAt: string | number;
 	stats: WebhookDeliveryStats;
 }
@@ -42,6 +43,7 @@ export interface CreateWebhookInput {
 	description?: string;
 	events: WebhookEvent[];
 	maxAttempts: number;
+	query?: string;
 }
 
 export interface UpdateWebhookInput {
@@ -50,5 +52,6 @@ export interface UpdateWebhookInput {
 	events?: WebhookEvent[];
 	enabled?: boolean;
 	maxAttempts?: number;
+	query?: string | null;
 	rotateSecret?: true;
 }

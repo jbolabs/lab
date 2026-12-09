@@ -25,6 +25,7 @@ export async function GET(request: Request, { params }: WebhookRouteParams) {
 			events: parseWebhookEvents(hook.events),
 			id: hook.id,
 			maxAttempts: hook.maxAttempts,
+			query: hook.query,
 			url: hook.url,
 		},
 	});
@@ -60,6 +61,9 @@ export async function PATCH(request: Request, { params }: WebhookRouteParams) {
 	}
 	if (parsed.data.maxAttempts !== undefined) {
 		updates.maxAttempts = parsed.data.maxAttempts;
+	}
+	if (parsed.data.query !== undefined) {
+		updates.query = parsed.data.query || null;
 	}
 	const secret = parsed.data.rotateSecret ? newId("whsec") : null;
 	if (secret) {

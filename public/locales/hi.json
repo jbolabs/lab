@@ -1322,6 +1322,7 @@
 	"webhooks.addDescription": "विफल डिलीवरी एक्सपोनेंशियल बैकऑफ़ के साथ अपने-आप पुनः प्रयास की जाती हैं।",
 	"webhooks.endpointUrl": "एंडपॉइंट URL",
 	"webhooks.descriptionLabel": "विवरण",
+	"webhooks.filter": "केवल मेल जो मेल खाते हों",
 	"webhooks.optional": "वैकल्पिक",
 	"webhooks.events": "इवेंट",
 	"webhooks.create": "बनाएँ",

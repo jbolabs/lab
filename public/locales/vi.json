@@ -1313,6 +1313,7 @@
 	"webhooks.addDescription": "Các lượt chuyển phát thất bại được tự động thử lại với độ trễ tăng theo cấp số nhân.",
 	"webhooks.endpointUrl": "URL điểm cuối",
 	"webhooks.descriptionLabel": "Mô tả",
+	"webhooks.filter": "Chỉ thư khớp với",
 	"webhooks.optional": "Tùy chọn",
 	"webhooks.events": "Sự kiện",
 	"webhooks.create": "Tạo",

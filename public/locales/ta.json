@@ -1322,6 +1322,7 @@
 	"webhooks.addDescription": "தோல்வியுற்ற வழங்கல்கள் அதிவேக பின்னடைவுடன் தானாக மீண்டும் முயலும்.",
 	"webhooks.endpointUrl": "எண்ட்பாயின்ட் URL",
 	"webhooks.descriptionLabel": "விளக்கம்",
+	"webhooks.filter": "பொருந்தும் அஞ்சல் மட்டும்",
 	"webhooks.optional": "விருப்பம்",
 	"webhooks.events": "நிகழ்வுகள்",
 	"webhooks.create": "உருவாக்கு",

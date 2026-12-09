@@ -1320,6 +1320,7 @@
 	"webhooks.addDescription": "విఫలమైన డెలివరీలు ఎక్స్‌పోనెన్షియల్ బ్యాకాఫ్‌తో స్వయంచాలకంగా మళ్లీ ప్రయత్నించబడతాయి.",
 	"webhooks.endpointUrl": "ఎండ్‌పాయింట్ URL",
 	"webhooks.descriptionLabel": "వివరణ",
+	"webhooks.filter": "సరిపోలే మెయిల్ మాత్రమే",
 	"webhooks.optional": "ఐచ్ఛికం",
 	"webhooks.events": "ఈవెంట్‌లు",
 	"webhooks.create": "సృష్టించండి",
