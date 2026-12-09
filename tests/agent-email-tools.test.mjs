@@ -606,3 +606,40 @@ test("chat receives pagination correction guidance and can retry with a null cur
 		null
 	);
 });
+
+test("get_email and get_thread cap body text at the requested length", async (t) => {
+	const context = await paginationContext(t);
+	const long = "word ".repeat(400);
+	const markup = `<p>${"Short reply. ".repeat(10)}</p>${"<span></span>".repeat(4000)}`;
+	context.env.DB.db
+		.prepare(
+			"INSERT INTO messages (id, user_id, mailbox_id, direction, from_addr, to_addr, subject, text_body, html_body, status, thread_id, created_at) VALUES (?, 'user-1', 'mailbox-1', 'inbound', 'sender@example.net', 'owner@example.com', ?, ?, ?, 'received', 'thread-long', ?)"
+		)
+		.run("long", "Long", long, null, 10);
+	context.env.DB.db
+		.prepare(
+			"INSERT INTO messages (id, user_id, mailbox_id, direction, from_addr, to_addr, subject, text_body, html_body, status, thread_id, created_at) VALUES (?, 'user-1', 'mailbox-1', 'inbound', 'sender@example.net', 'owner@example.com', ?, ?, ?, 'received', 'thread-html', ?)"
+		)
+		.run("html", "Html", null, markup, 11);
+
+	const full = await runEmailTool(context, "get_email", { emailId: "long" });
+	assert.equal(full.text, long);
+	assert.equal(full.truncated, false);
+
+	const skim = await runEmailTool(context, "get_email", {
+		emailId: "long",
+		maxChars: 200,
+	});
+	assert.equal(skim.text.length, 200);
+	assert.equal(skim.truncated, true);
+
+	const html = await runEmailTool(context, "get_email", { emailId: "html" });
+	assert.match(html.text, /Short reply\./u);
+	assert.equal(html.truncated, false);
+
+	const thread = await runEmailTool(context, "get_thread", {
+		emailId: "long",
+		maxCharsPerEmail: 300,
+	});
+	assert.equal(thread.emails[0].text.length, 300);
+});

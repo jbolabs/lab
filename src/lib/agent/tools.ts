@@ -239,8 +239,28 @@ export const emailToolSchemas = {
 		subject: z.string().max(500).optional(),
 		to: z.string().max(2000).optional(),
 	}),
-	get_email: z.object({ emailId: id }),
-	get_thread: z.object({ emailId: id }),
+	get_email: z.object({
+		emailId: id,
+		maxChars: z
+			.number()
+			.int()
+			.min(200)
+			.max(30_000)
+			.default(30_000)
+			.describe(
+				"Longest body text to return. Lower it to skim; truncated says when text was cut."
+			),
+	}),
+	get_thread: z.object({
+		emailId: id,
+		maxCharsPerEmail: z
+			.number()
+			.int()
+			.min(200)
+			.max(5000)
+			.default(5000)
+			.describe("Longest body text to return for each email in the thread."),
+	}),
 	list_emails: z.object({
 		cursor: id
 			.nullish()
@@ -374,10 +394,9 @@ export async function runEmailTool(
 		const runGetEmail = async () => {
 			const row = await ownMessage(context, input.emailId as string);
 			const attachments = await listMessageAttachments(context.env, row.id);
-			const text = (row.textBody || htmlToReadableText(row.htmlBody)).slice(
-				0,
-				30_000
-			);
+			const maxChars = input.maxChars as number;
+			const fullText = row.textBody || htmlToReadableText(row.htmlBody);
+			const text = fullText.slice(0, maxChars);
 			const [metadata] =
 				row.status === "draft"
 					? await db
@@ -407,7 +426,7 @@ export async function runEmailTool(
 					})
 				),
 				text,
-				truncated: (row.textBody || row.htmlBody || "").length > 30_000,
+				truncated: fullText.length > maxChars,
 			};
 		};
 		return await runGetEmail();
@@ -439,7 +458,7 @@ export async function runEmailTool(
 						...publicMessage(row),
 						text: (row.textBody || htmlToReadableText(row.htmlBody)).slice(
 							0,
-							5000
+							input.maxCharsPerEmail as number
 						),
 					})),
 				truncated: rows.length > 20,
