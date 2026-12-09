@@ -1322,6 +1322,7 @@
 	"webhooks.addDescription": "실패한 전달은 지수 백오프로 자동 재시도됩니다.",
 	"webhooks.endpointUrl": "엔드포인트 URL",
 	"webhooks.descriptionLabel": "설명",
+	"webhooks.filter": "일치하는 메일만",
 	"webhooks.optional": "선택 사항",
 	"webhooks.events": "이벤트",
 	"webhooks.create": "만들기",

@@ -1322,6 +1322,7 @@
 	"webhooks.addDescription": "નિષ્ફળ ડિલિવરી ઘાતાંકીય બૅકઑફ સાથે આપમેળે ફરી પ્રયાસ કરે છે.",
 	"webhooks.endpointUrl": "એન્ડપૉઇન્ટ URL",
 	"webhooks.descriptionLabel": "વર્ણન",
+	"webhooks.filter": "ફક્ત મેળ ખાતી મેઇલ",
 	"webhooks.optional": "વૈકલ્પિક",
 	"webhooks.events": "ઇવેન્ટ",
 	"webhooks.create": "બનાવો",

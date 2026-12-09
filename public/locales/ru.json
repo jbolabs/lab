@@ -1340,6 +1340,7 @@
 	"webhooks.addDescription": "Неудачные доставки автоматически повторяются с экспоненциальной задержкой.",
 	"webhooks.endpointUrl": "URL endpoint-а",
 	"webhooks.descriptionLabel": "Описание",
+	"webhooks.filter": "Только письма, подходящие под",
 	"webhooks.optional": "Необязательно",
 	"webhooks.events": "События",
 	"webhooks.create": "Создать",

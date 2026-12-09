@@ -1322,6 +1322,7 @@
 	"webhooks.addDescription": "تحویل‌های ناموفق با عقب‌نشینی نمایی به‌طور خودکار دوباره تلاش می‌شوند.",
 	"webhooks.endpointUrl": "نشانی نقطه پایانی",
 	"webhooks.descriptionLabel": "توضیحات",
+	"webhooks.filter": "فقط ایمیل‌های منطبق با",
 	"webhooks.optional": "اختیاری",
 	"webhooks.events": "رویدادها",
 	"webhooks.create": "ایجاد",

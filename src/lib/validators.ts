@@ -458,6 +458,7 @@ export const webhookSchema = z.object({
 		.min(1)
 		.max(3),
 	maxAttempts: z.number().int().min(1).max(10).default(5),
+	query: z.string().trim().max(300).optional(),
 	url: z.string().url().max(2048),
 });
 
@@ -470,6 +471,7 @@ export const webhookUpdateSchema = z.object({
 		.max(3)
 		.optional(),
 	maxAttempts: z.number().int().min(1).max(10).optional(),
+	query: z.string().trim().max(300).nullish(),
 	rotateSecret: z.literal(true).optional(),
 	url: z.string().url().max(2048).optional(),
 });

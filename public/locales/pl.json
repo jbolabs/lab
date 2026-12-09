@@ -1340,6 +1340,7 @@
 	"webhooks.addDescription": "Nieudane dostarczenia są ponawiane automatycznie z wykładniczym wycofywaniem.",
 	"webhooks.endpointUrl": "URL punktu końcowego",
 	"webhooks.descriptionLabel": "Opis",
+	"webhooks.filter": "Tylko poczta pasująca do",
 	"webhooks.optional": "Opcjonalnie",
 	"webhooks.events": "Zdarzenia",
 	"webhooks.create": "Utwórz",

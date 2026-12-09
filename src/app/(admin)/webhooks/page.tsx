@@ -70,6 +70,7 @@ export default function WebhooksPage() {
 	const [dialogOpen, setDialogOpen] = useState(false);
 	const [url, setUrl] = useState("");
 	const [description, setDescription] = useState("");
+	const [query, setQuery] = useState("");
 	const [maxAttempts, setMaxAttempts] = useState(5);
 	const [events, setEvents] = useState<WebhookEvent[]>(
 		WEBHOOK_EVENTS.map((e) => e.value)
@@ -88,6 +89,7 @@ export default function WebhooksPage() {
 				description: description || undefined,
 				events,
 				maxAttempts,
+				query: query.trim() || undefined,
 				url,
 			}),
 		onError: (e: Error) => setError(e.message),
@@ -95,6 +97,7 @@ export default function WebhooksPage() {
 			setSecret(result.secret);
 			setUrl("");
 			setDescription("");
+			setQuery("");
 			setError(null);
 			setDialogOpen(false);
 			invalidate();
@@ -205,6 +208,11 @@ export default function WebhooksPage() {
 											{hook.description && (
 												<p className="mt-1 text-sm text-muted-foreground">
 													{hook.description}
+												</p>
+											)}
+											{hook.query && (
+												<p className="mt-1 truncate font-mono text-xs text-muted-foreground">
+													{hook.query}
 												</p>
 											)}
 											<div className="mt-3 flex flex-wrap gap-1.5">
@@ -410,6 +418,18 @@ export default function WebhooksPage() {
 									value={description}
 									placeholder={t("webhooks.optional")}
 									onChange={(e) => setDescription(e.target.value)}
+								/>
+							</Field>
+							<Field>
+								<FieldLabel htmlFor="hook-query">
+									{t("webhooks.filter")}
+								</FieldLabel>
+								<Input
+									id="hook-query"
+									value={query}
+									maxLength={300}
+									placeholder={t("webhooks.optional")}
+									onChange={(e) => setQuery(e.target.value)}
 								/>
 							</Field>
 							<FieldSet>

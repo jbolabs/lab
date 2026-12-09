@@ -1,9 +1,10 @@
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 
 import { getDb } from "@/db";
 import type { AppDatabase } from "@/db";
-import { webhookDeliveries, webhooks } from "@/db/schema";
+import { messages, webhookDeliveries, webhooks } from "@/db/schema";
 import { newId } from "@/lib/ids";
+import { buildSearchConditions } from "@/lib/search/conditions";
 
 /** Exponential backoff, capped at one hour: 1m, 2m, 4m, 8m, 16m... */
 export function getRetryDelaySeconds(attempt: number): number {
@@ -185,6 +186,28 @@ export type WebhookEventType =
 	| "message.outbound"
 	| "message.failed";
 
+/**
+ * Whether a stored message matches a webhook's search filter. A filter that
+ * cannot be evaluated delivers anyway: a noisy event beats a missed one.
+ */
+async function messageMatchesQuery(
+	db: AppDatabase,
+	messageId: string,
+	query: string
+): Promise<boolean> {
+	try {
+		const [row] = await db
+			.select({ id: messages.id })
+			.from(messages)
+			.where(and(eq(messages.id, messageId), ...buildSearchConditions(query)))
+			.limit(1);
+		return Boolean(row);
+	} catch (error) {
+		console.error(`Webhook filter failed for ${messageId}`, error);
+		return true;
+	}
+}
+
 export async function dispatchWebhooks(
 	env: CloudflareEnv,
 	userId: string,
@@ -197,12 +220,25 @@ export async function dispatchWebhooks(
 		.from(webhooks)
 		.where(eq(webhooks.userId, userId));
 
+	const matches = new Map<string, Promise<boolean>>();
+	const messageId =
+		typeof payload.messageId === "string" ? payload.messageId : null;
+
 	for (const hook of hooks) {
 		if (!hook.enabled) {
 			continue;
 		}
 		if (!parseWebhookEvents(hook.events).includes(eventType)) {
 			continue;
+		}
+		if (hook.query && messageId) {
+			const matched =
+				matches.get(hook.query) ??
+				messageMatchesQuery(db, messageId, hook.query);
+			matches.set(hook.query, matched);
+			if (!(await matched)) {
+				continue;
+			}
 		}
 
 		try {

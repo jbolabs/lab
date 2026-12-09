@@ -1328,6 +1328,7 @@
 	"webhooks.addDescription": "Failed deliveries retry automatically with exponential backoff.",
 	"webhooks.endpointUrl": "Endpoint URL",
 	"webhooks.descriptionLabel": "Description",
+	"webhooks.filter": "Only mail matching",
 	"webhooks.optional": "Optional",
 	"webhooks.events": "Events",
 	"webhooks.create": "Create",

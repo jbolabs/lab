@@ -1310,6 +1310,7 @@
 	"webhooks.addDescription": "Başarısız teslimatlar, giderek artan bekleme süreleriyle otomatik olarak yeniden denenir.",
 	"webhooks.endpointUrl": "Uç nokta URL'si",
 	"webhooks.descriptionLabel": "Açıklama",
+	"webhooks.filter": "Yalnızca eşleşen postalar",
 	"webhooks.optional": "İsteğe bağlı",
 	"webhooks.events": "Olaylar",
 	"webhooks.create": "Oluştur",

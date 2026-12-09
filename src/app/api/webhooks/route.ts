@@ -50,6 +50,7 @@ export async function GET(request: Request) {
 			events: parseWebhookEvents(w.events),
 			id: w.id,
 			maxAttempts: w.maxAttempts,
+			query: w.query,
 			stats: summariseDeliveryStats(stats, w.id),
 			url: w.url,
 		})),
@@ -90,6 +91,7 @@ export async function POST(request: Request) {
 		events: JSON.stringify(parsed.data.events),
 		id,
 		maxAttempts: parsed.data.maxAttempts,
+		query: parsed.data.query || null,
 		secret,
 		url: parsed.data.url,
 		userId: user.id,
@@ -99,6 +101,7 @@ export async function POST(request: Request) {
 	return Response.json({
 		events: parsed.data.events,
 		id,
+		query: parsed.data.query || null,
 		secret,
 		url: parsed.data.url,
 	});

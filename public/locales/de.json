@@ -1322,6 +1322,7 @@
 	"webhooks.addDescription": "Fehlgeschlagene Zustellungen werden automatisch mit exponentiellem Backoff wiederholt.",
 	"webhooks.endpointUrl": "Endpoint-URL",
 	"webhooks.descriptionLabel": "Beschreibung",
+	"webhooks.filter": "Nur passende E-Mails",
 	"webhooks.optional": "Optional",
 	"webhooks.events": "Ereignisse",
 	"webhooks.create": "Erstellen",

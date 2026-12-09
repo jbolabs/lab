@@ -1322,6 +1322,7 @@
 	"webhooks.addDescription": "Uwasilishaji ulioshindwa hujaribiwa tena kiotomatiki kwa ucheleweshaji unaoongezeka.",
 	"webhooks.endpointUrl": "URL ya kituo",
 	"webhooks.descriptionLabel": "Maelezo",
+	"webhooks.filter": "Barua zinazolingana tu",
 	"webhooks.optional": "Hiari",
 	"webhooks.events": "Matukio",
 	"webhooks.create": "Unda",

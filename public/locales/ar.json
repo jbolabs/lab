@@ -1358,6 +1358,7 @@
 	"webhooks.addDescription": "تُعاد محاولة عمليات التسليم الفاشلة تلقائيًا مع تأخير متصاعد.",
 	"webhooks.endpointUrl": "عنوان URL لنقطة النهاية",
 	"webhooks.descriptionLabel": "الوصف",
+	"webhooks.filter": "البريد المطابق فقط",
 	"webhooks.optional": "اختياري",
 	"webhooks.events": "الأحداث",
 	"webhooks.create": "إنشاء",

@@ -1320,6 +1320,7 @@
 	"webhooks.addDescription": "अयशस्वी वितरणे घातांकीय बॅकऑफसह आपोआप पुन्हा प्रयत्न केली जातात.",
 	"webhooks.endpointUrl": "एंडपॉइंट URL",
 	"webhooks.descriptionLabel": "वर्णन",
+	"webhooks.filter": "फक्त जुळणारे मेल",
 	"webhooks.optional": "पर्यायी",
 	"webhooks.events": "इव्हेंट",
 	"webhooks.create": "तयार करा",

@@ -1313,6 +1313,7 @@
 	"webhooks.addDescription": "配信に失敗した場合は、指数バックオフで自動的に再試行されます。",
 	"webhooks.endpointUrl": "エンドポイント URL",
 	"webhooks.descriptionLabel": "説明",
+	"webhooks.filter": "一致するメールのみ",
 	"webhooks.optional": "任意",
 	"webhooks.events": "イベント",
 	"webhooks.create": "作成",

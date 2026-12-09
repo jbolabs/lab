@@ -1322,6 +1322,7 @@
 	"webhooks.addDescription": "Penghantaran yang gagal dicuba semula secara automatik dengan backoff eksponen.",
 	"webhooks.endpointUrl": "URL titik akhir",
 	"webhooks.descriptionLabel": "Penerangan",
+	"webhooks.filter": "Hanya mel yang sepadan dengan",
 	"webhooks.optional": "Pilihan",
 	"webhooks.events": "Peristiwa",
 	"webhooks.create": "Cipta",

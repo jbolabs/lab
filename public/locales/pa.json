@@ -1322,6 +1322,7 @@
 	"webhooks.addDescription": "ਅਸਫਲ ਡਿਲੀਵਰੀਆਂ ਘਾਤਕ ਬੈਕਆਫ਼ ਨਾਲ ਆਪਣੇ-ਆਪ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕੀਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।",
 	"webhooks.endpointUrl": "ਐਂਡਪੁਆਇੰਟ URL",
 	"webhooks.descriptionLabel": "ਵੇਰਵਾ",
+	"webhooks.filter": "ਸਿਰਫ਼ ਮੇਲ ਖਾਂਦੀ ਮੇਲ",
 	"webhooks.optional": "ਵਿਕਲਪਿਕ",
 	"webhooks.events": "ਸਮਾਗਮ",
 	"webhooks.create": "ਬਣਾਓ",

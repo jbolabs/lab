@@ -1331,6 +1331,7 @@
 	"webhooks.addDescription": "Las entregas fallidas se reintentan automáticamente con espera exponencial.",
 	"webhooks.endpointUrl": "URL del endpoint",
 	"webhooks.descriptionLabel": "Descripción",
+	"webhooks.filter": "Solo correo que coincida con",
 	"webhooks.optional": "Opcional",
 	"webhooks.events": "Eventos",
 	"webhooks.create": "Crear",

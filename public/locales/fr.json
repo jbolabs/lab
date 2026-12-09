@@ -1331,6 +1331,7 @@
 	"webhooks.addDescription": "Les distributions échouées sont réessayées automatiquement avec un délai exponentiel.",
 	"webhooks.endpointUrl": "URL de l'endpoint",
 	"webhooks.descriptionLabel": "Description",
+	"webhooks.filter": "Uniquement les e-mails correspondant à",
 	"webhooks.optional": "Facultatif",
 	"webhooks.events": "Événements",
 	"webhooks.create": "Créer",

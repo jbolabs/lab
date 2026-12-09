@@ -1322,6 +1322,7 @@
 	"webhooks.addDescription": "අසාර්ථක බෙදාහැරීම් ඝාතීය ලෙස වැඩිවන ප්‍රමාදයන් සමඟ ස්වයංක්‍රීයව නැවත උත්සාහ කෙරේ.",
 	"webhooks.endpointUrl": "අන්ත ලක්ෂ්‍ය URL",
 	"webhooks.descriptionLabel": "විස්තරය",
+	"webhooks.filter": "ගැළපෙන තැපැල් පමණක්",
 	"webhooks.optional": "විකල්ප",
 	"webhooks.events": "සිදුවීම්",
 	"webhooks.create": "සාදන්න",

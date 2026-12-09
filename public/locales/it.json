@@ -1331,6 +1331,7 @@
 	"webhooks.addDescription": "Le consegne non riuscite vengono ritentate automaticamente con backoff esponenziale.",
 	"webhooks.endpointUrl": "URL dell'endpoint",
 	"webhooks.descriptionLabel": "Descrizione",
+	"webhooks.filter": "Solo la posta che corrisponde a",
 	"webhooks.optional": "Facoltativo",
 	"webhooks.events": "Eventi",
 	"webhooks.create": "Crea",
