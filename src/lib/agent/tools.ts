@@ -1,4 +1,4 @@
-import { and, desc, eq, isNull, lt, or } from "drizzle-orm";
+import { and, desc, eq, gt, isNull, lt, or } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb } from "@/db";
@@ -186,6 +186,28 @@ const body = z
 
 const limit = z.number().int().min(1).max(50).default(20);
 
+const since = z
+	.string()
+	.trim()
+	.max(40)
+	.nullish()
+	.describe(
+		"Only emails strictly newer than this ISO 8601 time, such as 2026-12-09T14:00:00Z. To fetch only new mail, pass the createdAt of the newest email you already have."
+	);
+
+function parseSince(value: unknown): Date | null {
+	if (typeof value !== "string" || !value) {
+		return null;
+	}
+	const time = Date.parse(value);
+	if (Number.isNaN(time)) {
+		throw new TypeError(
+			"Invalid since: use an ISO 8601 time such as 2026-12-09T14:00:00Z"
+		);
+	}
+	return new Date(time);
+}
+
 export const emailToolSchemas = {
 	discard_draft: z.object({
 		draftId: id,
@@ -237,6 +259,7 @@ export const emailToolSchemas = {
 			])
 			.default("inbox"),
 		limit,
+		since,
 	}),
 	mark_email_read: z.object({ emailId: id, read: z.boolean() }),
 	move_email: z.object({
@@ -265,6 +288,7 @@ export const emailToolSchemas = {
 			.optional(),
 		limit,
 		query: z.string().trim().min(1).max(300),
+		since,
 	}),
 } as const;
 
@@ -319,6 +343,10 @@ export async function runEmailTool(
 				conditions.push(
 					...buildSearchConditions(input.query as string, context.timeZone)
 				);
+			}
+			const sinceDate = parseSince(input.since);
+			if (sinceDate) {
+				conditions.push(gt(messages.createdAt, sinceDate));
 			}
 			if (input.cursor) {
 				const cursor = await ownMessage(
@@ -590,14 +618,15 @@ export const emailToolDescriptions: Record<EmailToolName, string> = {
 	get_thread:
 		"Read the recent conversation containing an email before drafting a reply.",
 	list_emails:
-		"List email metadata in a mailbox folder with pagination. Omit cursor or set it to null for the first page; use the returned nextCursor for subsequent pages.",
+		"List email metadata in a mailbox folder, newest first, with pagination. Omit cursor or set it to null for the first page; use the returned nextCursor for subsequent pages. Pass since to list only mail newer than a time.",
 	mark_email_read: "Mark an email as read or unread.",
 	move_email: "Move an email to inbox, archive, trash, or spam.",
 	move_emails:
 		"Move up to 20 emails to inbox, archive, trash, or spam after user approval in chat.",
 	review_draft_send:
 		"Create a review link for the current assistant draft revision. The user must explicitly confirm before the email is sent or scheduled. This tool never sends or queues an email.",
-	search_emails: "Search email subject and body in this mailbox.",
+	search_emails:
+		'Search this mailbox, newest first. Words match subject, sender, recipients and body by prefix; use "exact phrase" and -word to exclude. Operators: from:, to:, subject:, has:attachment, is:unread, is:read, is:starred, after:YYYY-MM-DD, before:YYYY-MM-DD. Pass since for an exact time instead of a day.',
 };
 
 export const EMAIL_TOOL_NAMES = Object.keys(

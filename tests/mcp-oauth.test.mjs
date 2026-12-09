@@ -716,6 +716,73 @@ async function sendFixture(t) {
 		token: token.body.access_token,
 	};
 }
+test("MCP list and search rows are compact and since returns only newer mail", async (t) => {
+	const f = fixture();
+	t.after(() => {
+		delete globalThis.__mailflareNodeEnv;
+	});
+	const insert = f.db.prepare(
+		"INSERT INTO messages(id,user_id,mailbox_id,direction,from_addr,to_addr,subject,text_body,snippet,status,thread_id,created_at) VALUES (?,'user','inbox','inbound','applications@example.net','jake@example.com, joe@example.net',?,?,?,'received',?,?)"
+	);
+	insert.run(
+		"lead-old",
+		"New application",
+		"Lead A",
+		"Lead A",
+		"t-old",
+		1_700_000_000
+	);
+	insert.run(
+		"lead-new",
+		"New application",
+		"Lead B",
+		"Lead B",
+		"t-new",
+		1_700_003_600
+	);
+	const id = await client(f);
+	const { code } = await authorize(f, id, { scope: defaultScopes.join(" ") });
+	const exchanged = await exchangeCode(f, id, code);
+	const token = exchanged.body.access_token;
+	const rows = async (name, args) => {
+		const rpc = await callMcp(f, token, name, { mailboxId: "inbox", ...args });
+		assert.equal(rpc.result.isError, false, JSON.stringify(rpc));
+		return JSON.parse(rpc.result.content[0].text).emails;
+	};
+
+	const searched = await rows("search_emails", { query: "application" });
+	assert.deepEqual(
+		searched.map((row) => row.id),
+		["lead-new", "lead-old"]
+	);
+	for (const row of searched) {
+		assert.equal("mailboxId" in row, false);
+		assert.equal("url" in row, false);
+		assert.equal("cc" in row, false);
+		assert.equal(row.to, "jake@example.com, joe@example.net");
+	}
+
+	const since = new Date(1_700_000_000 * 1000).toISOString();
+	const searchedSince = await rows("search_emails", {
+		query: "application",
+		since,
+	});
+	assert.deepEqual(
+		searchedSince.map((row) => row.id),
+		["lead-new"]
+	);
+	const listedSince = await rows("list_emails", { since });
+	assert.deepEqual(
+		listedSince.map((row) => row.id),
+		["lead-new"]
+	);
+	const invalid = await callMcp(f, token, "list_emails", {
+		mailboxId: "inbox",
+		since: "yesterday",
+	});
+	assert.equal(invalid.result.isError, true);
+	assert.match(invalid.result.content[0].text, /Invalid since/u);
+});
 test("direct sending requires its own consented scope and the selected mailbox", async (t) => {
 	const f = await sendFixture(t);
 	const id = await client(f);
