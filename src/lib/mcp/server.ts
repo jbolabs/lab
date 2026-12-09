@@ -29,6 +29,7 @@ import { listAccessibleMailboxes } from "@/lib/mailboxes/access";
 
 import { registerAdminMcpTools } from "./admin-tools";
 import { registerDriveTools } from "./drive-tools";
+import { compactEmailToolResult } from "./email-output-utils";
 import type { McpPrincipal } from "./types";
 
 const scopeByTool: Record<EmailToolName, string> = {
@@ -147,15 +148,18 @@ export function createMailflareMcpHandler(
 							}
 							try {
 								return output(
-									await runEmailTool(
-										{
-											env,
-											mailboxId: args.mailboxId,
-											origin: "mcp",
-											user: principal.user,
-										},
+									compactEmailToolResult(
 										name,
-										args
+										await runEmailTool(
+											{
+												env,
+												mailboxId: args.mailboxId,
+												origin: "mcp",
+												user: principal.user,
+											},
+											name,
+											args
+										)
 									)
 								);
 							} catch (error) {
