@@ -3,6 +3,11 @@ import { and, eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import type { AppDatabase } from "@/db";
 import { messages, webhookDeliveries, webhooks } from "@/db/schema";
+import { htmlToReadableText } from "@/lib/email/reply-content-utils";
+import {
+	formatSlackMailText,
+	isSlackWebhookUrl,
+} from "@/lib/email/slack-webhook-utils";
 import { newId } from "@/lib/ids";
 import { buildSearchConditions } from "@/lib/search/conditions";
 
@@ -208,6 +213,52 @@ async function messageMatchesQuery(
 	}
 }
 
+function readString(value: unknown): string | null {
+	return typeof value === "string" ? value : null;
+}
+
+/** The Slack message for one event, read from the stored message when there is one. */
+async function buildSlackBody(
+	db: AppDatabase,
+	eventType: WebhookEventType,
+	payload: Record<string, unknown>
+): Promise<string> {
+	const messageId = readString(payload.messageId);
+	let row:
+		| {
+				fromAddr: string;
+				htmlBody: string | null;
+				subject: string | null;
+				textBody: string | null;
+		  }
+		| undefined;
+	if (messageId) {
+		try {
+			[row] = await db
+				.select({
+					fromAddr: messages.fromAddr,
+					htmlBody: messages.htmlBody,
+					subject: messages.subject,
+					textBody: messages.textBody,
+				})
+				.from(messages)
+				.where(eq(messages.id, messageId))
+				.limit(1);
+		} catch (error) {
+			console.error(`Slack webhook could not read ${messageId}`, error);
+		}
+	}
+	const text = row ? row.textBody || htmlToReadableText(row.htmlBody) : null;
+	return JSON.stringify({
+		text: formatSlackMailText({
+			eventType,
+			from: row?.fromAddr ?? readString(payload.from),
+			subject: row?.subject ?? readString(payload.subject),
+			text,
+		}),
+	});
+}
+
 export async function dispatchWebhooks(
 	env: CloudflareEnv,
 	userId: string,
@@ -221,6 +272,7 @@ export async function dispatchWebhooks(
 		.where(eq(webhooks.userId, userId));
 
 	const matches = new Map<string, Promise<boolean>>();
+	let slackBody: Promise<string> | null = null;
 	const messageId =
 		typeof payload.messageId === "string" ? payload.messageId : null;
 
@@ -242,7 +294,13 @@ export async function dispatchWebhooks(
 		}
 
 		try {
-			const body = JSON.stringify({ data: payload, type: eventType });
+			let body: string;
+			if (isSlackWebhookUrl(hook.url)) {
+				slackBody ??= buildSlackBody(db, eventType, payload);
+				body = await slackBody;
+			} else {
+				body = JSON.stringify({ data: payload, type: eventType });
+			}
 			const delivery = await createDelivery(db, hook.id, eventType, body);
 			await attemptDelivery(env, db, hook, delivery);
 		} catch (error) {
@@ -299,16 +357,20 @@ export async function sendTestDelivery(
 	hook: WebhookRow
 ): Promise<{ deliveryId: string; status: WebhookDeliveryStatus }> {
 	const db = getDb(env);
-	const body = JSON.stringify({
-		data: {
-			from: "postmaster@example.com",
-			messageId: "test",
-			subject: "Lab test delivery",
-			to: "inbox@example.com",
-		},
-		test: true,
-		type: "message.inbound",
-	});
+	const body = isSlackWebhookUrl(hook.url)
+		? JSON.stringify({
+				text: "Lab test delivery: new-mail alerts will post here.",
+			})
+		: JSON.stringify({
+				data: {
+					from: "postmaster@example.com",
+					messageId: "test",
+					subject: "Lab test delivery",
+					to: "inbox@example.com",
+				},
+				test: true,
+				type: "message.inbound",
+			});
 	const delivery = await createDelivery(db, hook.id, "message.inbound", body);
 	const status = await attemptDelivery(env, db, hook, delivery);
 	return { deliveryId: delivery.id, status };
