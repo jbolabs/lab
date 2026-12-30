@@ -25,7 +25,7 @@ export interface MailDomain {
 /**
  * Zones whose mail lands in Lab. The zones themselves belong to other repos:
  * jbolabs.com to jbolabs/jbolabs (which also owns its routing), pcobooster.com
- * and shouldertap.app to their own repos.
+ * and shouldertap.app to their own repos, and jakebodea.com to that site.
  *
  * Literal routing rules beat the catch-all, so addresses other stacks route
  * explicitly keep their handling: `support@shouldertap.app` stays with the
@@ -50,6 +50,12 @@ export const mailDomains = [
 		ownsDmarc: false,
 		ownsRouting: true,
 		zoneId: "67ca54dc8d4b36bf46486ad14875914d",
+	},
+	{
+		name: "jakebodea.com",
+		ownsDmarc: true,
+		ownsRouting: true,
+		zoneId: "36a15b38a2333f268c2cbdc1f069ade5",
 	},
 ] as const satisfies readonly MailDomain[];
 
